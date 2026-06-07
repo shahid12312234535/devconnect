@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevConnect — Find Top Developers</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#fff;color:#111;}
+
+/* NAV */
+nav{padding:20px 80px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f0f0f0;position:fixed;top:0;width:100%;background:#fff;z-index:99;}
+.logo{font-size:18px;font-weight:700;color:#111;}
+.logo span{color:#6366f1;}
+nav ul{list-style:none;display:flex;gap:35px;}
+nav ul li a{color:#888;text-decoration:none;font-size:14px;}
+nav ul li a:hover{color:#111;}
+.nav-btn{background:#111;color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 40px 80px;background:#fafafa;}
+.hero-badge{background:#f0f0ff;color:#6366f1;padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;margin-bottom:25px;display:inline-block;}
+.hero h1{font-size:64px;font-weight:800;line-height:1.1;margin-bottom:20px;letter-spacing:-2px;}
+.hero h1 span{color:#6366f1;}
+.hero p{color:#888;font-size:18px;max-width:520px;line-height:1.7;margin-bottom:40px;}
+.hero-btns{display:flex;gap:15px;}
+.btn-dark{background:#111;color:#fff;padding:14px 32px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;}
+.btn-light{background:#fff;color:#111;padding:14px 32px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;border:1px solid #eee;}
+.btn-light:hover{border-color:#111;}
+
+/* STATS */
+.stats{padding:60px 80px;display:flex;justify-content:center;gap:80px;border-top:1px solid #f0f0f0;border-bottom:1px solid #f0f0f0;background:#fff;}
+.stat h3{font-size:36px;font-weight:800;color:#111;}
+.stat p{color:#aaa;font-size:13px;margin-top:4px;}
+
+/* HOW IT WORKS */
+.how{padding:100px 80px;background:#fafafa;text-align:center;}
+.sec-label{color:#6366f1;font-size:12px;font-weight:600;letter-spacing:2px;margin-bottom:12px;}
+.sec-h{font-size:40px;font-weight:800;letter-spacing:-1px;margin-bottom:50px;}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;max-width:900px;margin:0 auto;}
+.step-box{background:#fff;border:1px solid #f0f0f0;border-radius:16px;padding:35px;text-align:left;}
+.step-num{width:40px;height:40px;background:#f0f0ff;color:#6366f1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;margin-bottom:20px;}
+.step-box h3{font-size:16px;font-weight:700;margin-bottom:10px;}
+.step-box p{color:#888;font-size:14px;line-height:1.7;}
+
+/* DEVELOPERS */
+.devs{padding:100px 80px;background:#fff;}
+.devs-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:50px;}
+.devs-header h2{font-size:36px;font-weight:800;letter-spacing:-1px;}
+.filter-btns{display:flex;gap:10px;}
+.filter{background:#f5f5f5;color:#888;border:none;padding:8px 20px;border-radius:8px;font-size:13px;cursor:pointer;}
+.filter.active{background:#111;color:#fff;}
+.devs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;}
+.dev-card{border:1px solid #f0f0f0;border-radius:16px;padding:25px;transition:all 0.2s;}
+.dev-card:hover{border-color:#6366f1;box-shadow:0 8px 30px rgba(99,102,241,0.08);}
+.dev-top{display:flex;align-items:center;gap:15px;margin-bottom:20px;}
+.dev-avatar{width:50px;height:50px;border-radius:12px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:700;}
+.dev-name{font-size:16px;font-weight:700;}
+.dev-role{color:#888;font-size:13px;}
+.dev-skills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+.skill-tag{background:#f5f5f5;color:#555;padding:5px 12px;border-radius:6px;font-size:12px;}
+.dev-footer{display:flex;justify-content:space-between;align-items:center;padding-top:15px;border-top:1px solid #f5f5f5;}
+.dev-exp{color:#888;font-size:12px;}
+.hire-btn{background:#111;color:#fff;border:none;padding:8px 18px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;}
+.hire-btn:hover{background:#6366f1;}
+.available{display:flex;align-items:center;gap:5px;font-size:12px;color:#22c55e;}
+.dot-green{width:6px;height:6px;background:#22c55e;border-radius:50%;}
+
+/* FEATURES */
+.features{padding:100px 80px;background:#fafafa;}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-top:50px;}
+.feat{background:#fff;border:1px solid #f0f0f0;border-radius:16px;padding:30px;}
+.feat-icon{font-size:28px;margin-bottom:15px;}
+.feat h3{font-size:16px;font-weight:700;margin-bottom:8px;}
+.feat p{color:#888;font-size:14px;line-height:1.7;}
+
+/* TESTIMONIALS */
+.testi{padding:100px 80px;background:#fff;text-align:center;}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-top:50px;}
+.testi-card{background:#fafafa;border:1px solid #f0f0f0;border-radius:16px;padding:30px;text-align:left;}
+.testi-card p{color:#555;font-size:14px;line-height:1.8;margin-bottom:20px;}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.t-avatar{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#f59e0b,#ef4444);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;}
+.t-name{font-size:14px;font-weight:700;}
+.t-role{color:#aaa;font-size:12px;}
+
+/* CTA */
+.cta{padding:100px 80px;background:#111;text-align:center;}
+.cta h2{font-size:48px;font-weight:800;color:#fff;letter-spacing:-1px;margin-bottom:15px;}
+.cta p{color:#666;font-size:16px;margin-bottom:40px;}
+.cta-btns{display:flex;gap:15px;justify-content:center;}
+.btn-white{background:#fff;color:#111;padding:16px 40px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:700;}
+.btn-outline-white{border:1px solid #333;color:#fff;padding:16px 40px;border-radius:10px;text-decoration:none;font-size:14px;}
+
+/* FOOTER */
+footer{padding:40px 80px;border-top:1px solid #f0f0f0;display:flex;justify-content:space-between;align-items:center;}
+.foot-logo{font-size:16px;font-weight:700;}
+.foot-logo span{color:#6366f1;}
+footer p{color:#aaa;font-size:13px;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Dev<span>Connect</span></div>
+  <ul>
+    <li><a href="#">Developers</a></li>
+    <li><a href="#">How it Works</a></li>
+    <li><a href="#">Pricing</a></li>
+    <li><a href="#">Blog</a></li>
+  </ul>
+  <a href="#" class="nav-btn">Post a Job</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🚀 Now with AI-powered matching</div>
+  <h1>Find the Best<br><span>Developers</span><br>for Your Team</h1>
+  <p>Connect with top frontend and backend developers. Hire fast, build faster.</p>
+  <div class="hero-btns">
+    <a href="#" class="btn-dark">Browse Developers</a>
+    <a href="#" class="btn-light">Post a Job →</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><h3>2,400+</h3><p>Developers</p></div>
+  <div class="stat"><h3>840+</h3><p>Companies Hiring</p></div>
+  <div class="stat"><h3>98%</h3><p>Satisfaction Rate</p></div>
+  <div class="stat"><h3>3 Days</h3><p>Avg. Hire Time</p></div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="how">
+  <div class="sec-label">HOW IT WORKS</div>
+  <h2 class="sec-h">Simple. Fast. Effective.</h2>
+  <div class="steps-grid">
+    <div class="step-box"><div class="step-num">1</div><h3>Create Profile</h3><p>Developers sign up and showcase their skills, projects and experience.</p></div>
+    <div class="step-box"><div class="step-num">2</div><h3>Get Discovered</h3><p>Companies browse and filter developers based on skills and availability.</p></div>
+    <div class="step-box"><div class="step-num">3</div><h3>Get Hired</h3><p>Connect directly — no middleman, no fees. Pure developer-company connection.</p></div>
+  </div>
+</div>
+
+<!-- DEVELOPERS -->
+<div class="devs">
+  <div class="devs-header">
+    <h2>Top Developers</h2>
+    <div class="filter-btns">
+      <button class="filter active">All</button>
+      <button class="filter">Frontend</button>
+      <button class="filter">Backend</button>
+      <button class="filter">Full Stack</button>
+    </div>
+  </div>
+  <div class="devs-grid">
+
+    <div class="dev-card">
+      <div class="dev-top">
+        <div class="dev-avatar">S</div>
+        <div><div class="dev-name">Shahid Swati</div><div class="dev-role">Frontend Developer</div></div>
+      </div>
+      <div class="dev-skills">
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">CSS</span>
+        <span class="skill-tag">Node.js</span>
+      </div>
+      <div class="dev-footer">
+        <div class="available"><div class="dot-green"></div>Available</div>
+        <span class="dev-exp">1 yr exp</span>
+        <button class="hire-btn">Hire</button>
+      </div>
+    </div>
+
+    <div class="dev-card">
+      <div class="dev-top">
+        <div class="dev-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">A</div>
+        <div><div class="dev-name">Ali Hassan</div><div class="dev-role">Full Stack Developer</div></div>
+      </div>
+      <div class="dev-skills">
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">MongoDB</span>
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">Express</span>
+      </div>
+      <div class="dev-footer">
+        <div class="available"><div class="dot-green"></div>Available</div>
+        <span class="dev-exp">3 yrs exp</span>
+        <button class="hire-btn">Hire</button>
+      </div>
+    </div>
+
+    <div class="dev-card">
+      <div class="dev-top">
+        <div class="dev-avatar" style="background:linear-gradient(135deg,#22c55e,#16a34a)">U</div>
+        <div><div class="dev-name">Usman Khan</div><div class="dev-role">Backend Developer</div></div>
+      </div>
+      <div class="dev-skills">
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">PostgreSQL</span>
+        <span class="skill-tag">Docker</span>
+      </div>
+      <div class="dev-footer">
+        <div class="available"><div class="dot-green"></div>Available</div>
+        <span class="dev-exp">4 yrs exp</span>
+        <button class="hire-btn">Hire</button>
+      </div>
+    </div>
+
+    <div class="dev-card">
+      <div class="dev-top">
+        <div class="dev-avatar" style="background:linear-gradient(135deg,#ec4899,#be185d)">Z</div>
+        <div><div class="dev-name">Zara Ahmed</div><div class="dev-role">UI/UX Developer</div></div>
+      </div>
+      <div class="dev-skills">
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">Tailwind</span>
+        <span class="skill-tag">CSS</span>
+      </div>
+      <div class="dev-footer">
+        <div class="available"><div class="dot-green"></div>Available</div>
+        <span class="dev-exp">2 yrs exp</span>
+        <button class="hire-btn">Hire</button>
+      </div>
+    </div>
+
+    <div class="dev-card">
+      <div class="dev-top">
+        <div class="dev-avatar" style="background:linear-gradient(135deg,#06b6d4,#0284c7)">H</div>
+        <div><div class="dev-name">Hamza Malik</div><div class="dev-role">Full Stack Developer</div></div>
+      </div>
+      <div class="dev-skills">
+        <span class="skill-tag">Vue.js</span>
+        <span class="skill-tag">Laravel</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">AWS</span>
+      </div>
+      <div class="dev-footer">
+        <div class="available"><div class="dot-green"></div>Available</div>
+        <span class="dev-exp">5 yrs exp</span>
+        <button class="hire-btn">Hire</button>
+      </div>
+    </div>
+
+    <div class="dev-card">
+      <div class="dev-top">
+        <div class="dev-avatar" style="background:linear-gradient(135deg,#f97316,#ea580c)">F</div>
+        <div><div class="dev-name">Fatima Noor</div><div class="dev-role">Frontend Developer</div></div>
+      </div>
+      <div class="dev-skills">
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">Next.js</span>
+        <span class="skill-tag">GraphQL</span>
+      </div>
+      <div class="dev-footer">
+        <div class="available"><div class="dot-green"></div>Available</div>
+        <span class="dev-exp">3 yrs exp</span>
+        <button class="hire-btn">Hire</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="features">
+  <div class="sec-label">FEATURES</div>
+  <h2 class="sec-h" style="font-size:36px;font-weight:800;letter-spacing:-1px;">Everything You Need</h2>
+  <div class="feat-grid">
+    <div class="feat"><div class="feat-icon">⚡</div><h3>Instant Matching</h3><p>AI-powered system matches you with the right developer based on your project needs.</p></div>
+    <div class="feat"><div class="feat-icon">✅</div><h3>Verified Profiles</h3><p>Every developer is verified — skills tested, portfolio reviewed, background checked.</p></div>
+    <div class="feat"><div class="feat-icon">💬</div><h3>Direct Chat</h3><p>Message developers directly — no middleman, no delays, pure communication.</p></div>
+    <div class="feat"><div class="feat-icon">🔒</div><h3>Secure Payments</h3><p>Escrow-based payment system — pay only when you are 100% satisfied.</p></div>
+    <div class="feat"><div class="feat-icon">📊</div><h3>Analytics Dashboard</h3><p>Track applications, views and responses — all in one clean dashboard.</p></div>
+    <div class="feat"><div class="feat-icon">🌍</div><h3>Global Talent</h3><p>Access developers from Pakistan and worldwide — remote-ready talent pool.</p></div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testi">
+  <div class="sec-label">TESTIMONIALS</div>
+  <h2 class="sec-h" style="font-size:36px;font-weight:800;letter-spacing:-1px;">What People Say</h2>
+  <div class="testi-grid">
+    <div class="testi-card"><p>"Found an amazing React developer in just 2 days. The quality of developers on DevConnect is outstanding."</p><div class="testi-author"><div class="t-avatar">A</div><div><div class="t-name">Ahmed Raza</div><div class="t-role">CEO, TechStartup PK</div></div></div></div>
+    <div class="testi-card"><p>"DevConnect helped me land my first remote job. The platform is clean, simple and actually works!"</p><div class="testi-author"><div class="t-avatar" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">S</div><div><div class="t-name">Shahid Swati</div><div class="t-role">Frontend Developer</div></div></div></div>
+    <div class="testi-card"><p>"We hired 3 backend developers through DevConnect. Best hiring decision we ever made for our startup."</p><div class="testi-author"><div class="t-avatar" style="background:linear-gradient(135deg,#22c55e,#16a34a)">M</div><div><div class="t-name">Maria Qureshi</div><div class="t-role">CTO, DigitalAgency</div></div></div></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta">
+  <h2>Ready to Build<br>Something Great?</h2>
+  <p>Join 2,400+ developers and 840+ companies already on DevConnect.</p>
+  <div class="cta-btns">
+    <a href="#" class="btn-white">Join as Developer</a>
+    <a href="#" class="btn-outline-white">Hire a Developer</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">Dev<span>Connect</span></div>
+  <p>© 2025 DevConnect. Built with ❤️ by Shahid Swati</p>
+  <p style="color:#aaa;font-size:13px;">Islamabad, Pakistan</p>
+</footer>
+
+</body>
+</html>
